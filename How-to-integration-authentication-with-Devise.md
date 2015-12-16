@@ -33,4 +33,4 @@ end
 
 The model `AdminUser` based on `Devise` table structure, so please don't add the reference `includes Godmin::Authentication::User` to it, that will be raised `password_digest` error. more details see [here](https://github.com/varvet/godmin/blob/master/lib/godmin/authentichttps://github.com/varvet/godmin/wiki/How-to-integration-authentication-with-Devise/_edit#ation/user.rb#L7).
 
-Because `godmin` add the `[before_action](https://github.com/varvet/godmin/blob/master/lib/godmin/authentication.rb#L9)` for admin section by default, So admin section is now authenticated using Devise.
+Because `godmin` added the [before_action](https://github.com/varvet/godmin/blob/master/lib/godmin/authentication.rb#L9) for admin section by default, So admin section is now authenticated using Devise.
