@@ -1,14 +1,11 @@
-Godmin is modular enough to allow this kind of thing 
+## Limit records via a reusable "per page" filter
 
-## Limit records via a "Per Page" filter
-
-### Step 1: create a reusable "component"
+Create a reusable filter:
 
 ```ruby
 # app/services/filters/per_page.rb
 module Filters
   module PerPage
-
     extend ActiveSupport::Concern
 
     included do
@@ -27,7 +24,7 @@ module Filters
 end
 ```
 
-### Step 2: include into yourservice class as required
+Include into your service classes:
 
 ```ruby
 # app/services/article_service.rb
@@ -36,16 +33,13 @@ class ArticleService
 
   filter :title
   filter :author_name
-  include ::Filters::PerPage # That filter will appear at the end as you expect
-
+  include ::Filters::PerPage # the filter will appear at the end
 end
 ```
 
----
-
 ## Auto-assign filter values
 
-Caveat: the url will no longer reflect the filters' state.
+Caveat: The URL will no longer reflect the filters' state.
 
 ```ruby
 # app/services/article_service.rb
